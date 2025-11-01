@@ -1,0 +1,133 @@
+Power BI Project – Nasdaq 100 Risk & Performance Dashboard
+----------------------------------------------------------
+
+Below are the measures you can create line by line for your dashboard.
+You can copy each DAX formula into Power BI → Modeling → New Measure.
+
+----------------------------------------------------------
+📊 PERFORMANCE MEASURES
+----------------------------------------------------------
+
+Average Return =
+AVERAGE(Data[Daily Return (%)])
+-- Calculates the mean of daily returns.
+
+Average Close Price =
+AVERAGE(Data[Close])
+-- Average of close prices across selected period.
+
+Growth % =
+DIVIDE(
+    (MAX(Data[Close]) - MIN(Data[Close])),
+    MIN(Data[Close])
+)
+-- Percentage growth of stock over period.
+
+Cumulative Close =
+CALCULATE(
+    SUM(Data[Close]),
+    FILTER(ALLSELECTED(Data[Date]), Data[Date] <= MAX(Data[Date]))
+)
+-- Cumulative sum of closing prices.
+
+----------------------------------------------------------
+📈 RISK MEASURES
+----------------------------------------------------------
+
+Avg Volatility =
+STDEV(Data[Daily Return (%)])
+-- Measures standard deviation of daily returns.
+
+Max Volatility =
+MAX(Data[Daily Return (%)])
+-- Maximum volatility (highest daily return).
+
+Volatility Index =
+([Avg Volatility] * 100)
+-- Converts volatility to % form for visuals.
+
+Sharpe Ratio =
+DIVIDE(
+    [Average Return] - 0.02,
+    [Avg Volatility]
+)
+-- Measures risk-adjusted return (0.02 = 2% risk-free rate).
+
+----------------------------------------------------------
+💹 TREND & MOVING AVERAGE MEASURES
+----------------------------------------------------------
+
+50 Day MA =
+AVERAGEX(
+    DATESINPERIOD(Data[Date], LASTDATE(Data[Date]), -50, DAY),
+    CALCULATE(AVERAGE(Data[Close]))
+)
+
+200 Day MA =
+AVERAGEX(
+    DATESINPERIOD(Data[Date], LASTDATE(Data[Date]), -200, DAY),
+    CALCULATE(AVERAGE(Data[Close]))
+)
+
+----------------------------------------------------------
+📆 MARKET BEHAVIOR MEASURES
+----------------------------------------------------------
+
+Positive Day % =
+DIVIDE([Total Positive Days], [Total Trading Days]) * 100
+
+Total Positive Days =
+COUNTROWS(FILTER(Data, Data[Close] > Data[Open]))
+
+Total Trading Days =
+COUNTROWS(Data)
+
+----------------------------------------------------------
+📊 ADVANCED INSIGHT MEASURES
+----------------------------------------------------------
+
+Max Close =
+MAX(Data[Close])
+
+Min Close =
+MIN(Data[Close])
+
+Avg High =
+AVERAGE(Data[High])
+
+Avg Low =
+AVERAGE(Data[Low])
+
+Avg Open =
+AVERAGE(Data[Open])
+
+----------------------------------------------------------
+✅ DASHBOARD VISUAL CONNECTIONS
+----------------------------------------------------------
+1️⃣ KPI Cards:
+    - Average Return
+    - Sharpe Ratio
+    - Volatility Index
+    - Positive Day %
+
+2️⃣ Scatter Chart (Risk vs Return):
+    - X-Axis → Avg Volatility
+    - Y-Axis → Average Return
+    - Size → Average Close Price
+    - Tooltip → Sharpe Ratio, Positive Day %
+
+3️⃣ Donut Chart (Market Sentiment):
+    - Legend → Trend (Bullish/Bearish)
+    - Values → Total Positive Days / Total Trading Days
+
+4️⃣ Line Chart (Price Trend):
+    - Axis → Date
+    - Values → Close, 50 Day MA, 200 Day MA
+
+5️⃣ Slicers:
+    - Year
+    - Trend
+----------------------------------------------------------
+
+Created for: Nasdaq 100 Risk & Performance Dashboard
+By: Aditya Bet
